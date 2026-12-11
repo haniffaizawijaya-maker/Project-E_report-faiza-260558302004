@@ -3,7 +3,7 @@
 > **Tugas Akhir Project Pemrograman Web / RPL**  
 > **Nama Mahasiswa:** Hanif Faiza Wijaya  
 > **NIM:** 260558302004  
-> **Repository GitHub:** [https://github.com/haniffaizawijaya-maker/Project-E_report-260558302004](https://github.com/haniffaizawijaya-maker/Project-E_report-260558302004)
+> **Repository GitHub:** [https://github.com/haniffaizawijaya-maker/Project-E_report-faiza-260558302004](https://github.com/haniffaizawijaya-maker/Project-E_report-faiza-260558302004)
 
 ---
 
@@ -15,7 +15,7 @@ Aplikasi membagi hak akses pengguna ke dalam 2 peran utama:
 1. **Warga (Pelapor):**
    - Mendaftarkan akun mandiri dengan validasi identitas, kontak WhatsApp, dan alamat domisili.
    - Mengirimkan laporan pengaduan dilengkapi bukti foto dan tanggal kejadian.
-   - Memantau perkembangan status penanganan laporan secara berkala (*Menunggu* &rarr; *Diproses* &rarr; *Selesai*).
+   - Memantau perkembangan status penanganan laporan secara berkala (*Menunggu* → *Sedang Diproses* → *Selesai*).
    - Dapat mengedit atau membatalkan/menghapus pengaduan miliknya sendiri selama statusnya masih *Menunggu*.
    - Mengelola profil pribadi, nomor kontak, foto profil, dan kata sandi.
 
@@ -33,7 +33,7 @@ Aplikasi membagi hak akses pengguna ke dalam 2 peran utama:
 - **Tampilan Antarmuka Modern (Emerald & Slate Theme):** Desain visual civic tech yang elegan, responsif, dan mudah digunakan di perangkat desktop maupun smartphone.
 - **Penyajian Cepat dengan Tailwind CSS CDN:** Styling dikompilasi secara instan di peramban tanpa kewajiban menjalankan background asset bundler.
 - **Komponen Reaktif (Livewire):** Interaksi dinamis tanpa refresh halaman penuh pada pencarian, filter, upload foto, dan pergantian status.
-- **Mesin Status Satu Arah (*State Machine*):** Mencegah lompatan status yang tidak valid atau pembalikan status secara sembarangan (`pending` &rarr; `proses` &rarr; `selesai`).
+- **Mesin Status Satu Arah (*State Machine*):** Mencegah lompatan status yang tidak valid atau pembalikan status secara sembarangan (`pending` → `proses` → `selesai`).
 - **Keamanan Input & Sanitasi Data:**
   - Proteksi terhadap kerentanan XSS (auto-escaping HTML).
   - Rate limiting pada endpoint login dan registrasi untuk mencegah brute-force.
@@ -61,7 +61,7 @@ Aplikasi membagi hak akses pengguna ke dalam 2 peran utama:
 ## 📁 Struktur Direktori Utama
 
 ```text
-e-report-belajar/
+Project-E_report-faiza-260558302004/
 ├── app/
 │   ├── Http/
 │   │   ├── Controllers/     # Controller autentikasi (LogoutController)
@@ -72,8 +72,9 @@ e-report-belajar/
 │   │   └── Warga/           # Dashboard, CRUD laporan, & profil warga
 │   ├── Models/              # Model Eloquent (User, Laporan)
 │   ├── Policies/            # Kebijakan otorisasi data (LaporanPolicy)
-│   └── Services/            # ComplaintManager (State machine & file cleanup)
-├── config/                  # Konfigurasi aplikasi & admin credentials
+│   ├── Services/            # ComplaintManager (State machine & file cleanup)
+│   └── Support/             # Helper penyimpanan gambar (StoredImage)
+├── config/                  # Konfigurasi aplikasi & kredensial admin (ereport.php)
 ├── database/
 │   ├── factories/           # Factory User & Laporan untuk testing
 │   ├── migrations/          # Migrasi skema database
@@ -84,8 +85,9 @@ e-report-belajar/
 ├── routes/
 │   └── web.php              # Definisi rute aplikasi
 ├── storage/                 # Berkas upload foto bukti & foto profil
-└── tests/
-    └── Feature/             # EReportTest (36 integration & authorization tests)
+├── tests/
+│   └── Feature/             # EReportTest (36 integration & authorization tests)
+└── README.md                # Dokumentasi project
 ```
 
 ---
@@ -96,8 +98,8 @@ Ikuti petunjuk di bawah ini untuk menginstal dan menjalankan aplikasi:
 
 ### 1. Kloning Repository
 ```bash
-git clone https://github.com/haniffaizawijaya-maker/Project-E_report-260558302004.git
-cd Project-E_report-260558302004
+git clone https://github.com/haniffaizawijaya-maker/Project-E_report-faiza-260558302004.git
+cd Project-E_report-faiza-260558302004
 ```
 
 ### 2. Instalasi Dependensi PHP
@@ -158,7 +160,7 @@ Buka browser dan akses portal aplikasi di:
 ### Akun Administrator / Petugas
 - **Email:** `admin@ereport.test`
 - **Password:** `Admin#Password123!`
-- **Fungsi:** Meninjau seluruh pengaduan warga dan mengubah status tahapan (*Menunggu* &rarr; *Diproses* &rarr; *Selesai*).
+- **Fungsi:** Meninjau seluruh pengaduan warga dan mengubah status tahapan (*Menunggu* → *Sedang Diproses* → *Selesai*).
 
 ### Akun Warga
 - Dapat langsung mendaftar akun baru melalui menu **Daftar Warga** di halaman utama dengan nomor WhatsApp dan alamat yang valid.
